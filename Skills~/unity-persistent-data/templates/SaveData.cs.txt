@@ -1,0 +1,20 @@
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Persisted state of __DATA__. Saved and loaded as JSON (Newtonsoft) by the PersistentData package.
+    /// Only public fields / public setters are restored; keep Unity types (Vector3, Color, UnityEngine.Object) out.
+    /// </summary>
+    public sealed class __DATA__
+    {
+        #region Constants
+        public const int CurrentVersion = 1;
+        #endregion
+
+        #region Fields
+        public int Version = CurrentVersion;
+        // TODO: persisted values with their first-run defaults, e.g.
+        // public int CurrentLevelIndex;
+        // public int Coins = 100;
+        #endregion
+    }
+}

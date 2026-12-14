@@ -1,0 +1,17 @@
+using PersistentData.Runtime;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Initializes PersistentData before the first scene loads, from
+    /// Resources/PersistentData/PersistentDataConfig. Use only when no DI scope initializes it.
+    /// </summary>
+    public static class PersistentDataBootstrap
+    {
+        #region Core
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+        private static void Initialize() => PersistentDataServiceUtilities.Initialize();
+        #endregion
+    }
+}

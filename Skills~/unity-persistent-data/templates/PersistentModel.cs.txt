@@ -1,0 +1,56 @@
+using System;
+using System.IO;
+using ModelViewMediatorController.Runtime;
+using PersistentData.Runtime;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Runtime state of the __FEATURE__ feature, persisted with PersistentDataServiceUtilities.
+    /// PersistentDataServiceUtilities.Initialize must have run before this model is created.
+    /// </summary>
+    public sealed class __FEATURE__Model : Model<__FEATURE__Settings>
+    {
+        #region Constants
+        private const string SaveName = "__SAVE_NAME__";
+        #endregion
+
+        #region Fields
+        private __DATA__ _data;
+        #endregion
+
+        #region Getters
+        public __DATA__ Data => _data;
+        #endregion
+
+        #region Constructor
+        public __FEATURE__Model(__FEATURE__Settings settings) : base(settings)
+        {
+            _data = new __DATA__(); // TODO: take first-run defaults from Settings if needed.
+
+            try
+            {
+                LoadData();
+            }
+            catch (FileNotFoundException)
+            {
+                SaveData();
+            }
+            catch (Exception exception)
+            {
+                // Corrupted file or wrong key/IV: keep the defaults in memory but don't overwrite the file.
+                Debug.LogError($"[__FEATURE__Model] Could not load '{SaveName}': {exception.Message}");
+            }
+        }
+        #endregion
+
+        #region Executes
+        // TODO: state-changing methods that call SaveData(), e.g.
+        // public void AddCoins(int amount) { _data.Coins += amount; SaveData(); }
+
+        public override void LoadData() => _data = PersistentDataServiceUtilities.Load<__DATA__>(SaveName);
+        public override void SaveData() => PersistentDataServiceUtilities.Save(SaveName, _data);
+        #endregion
+    }
+}

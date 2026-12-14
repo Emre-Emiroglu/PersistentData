@@ -1,0 +1,78 @@
+using System;
+using System.IO;
+using PersistentData.Runtime;
+using UnityEngine;
+
+namespace __NAMESPACE__
+{
+    /// <summary>
+    /// Loads and saves __DATA__ through an injected IPersistentDataService (testable, no static state).
+    /// </summary>
+    public sealed class __DATA__Repository
+    {
+        #region Constants
+        private const string SaveName = "__SAVE_NAME__";
+        #endregion
+
+        #region ReadonlyFields
+        private readonly IPersistentDataService _persistentDataService;
+        #endregion
+
+        #region Fields
+        private __DATA__ _data;
+        #endregion
+
+        #region Getters
+        public __DATA__ Data => _data;
+        #endregion
+
+        #region Constructor
+        public __DATA__Repository(IPersistentDataService persistentDataService)
+        {
+            _persistentDataService = persistentDataService;
+
+            Load();
+        }
+        #endregion
+
+        #region Executes
+        public void Save() => _persistentDataService.Save(SaveName, _data);
+        public void Reset()
+        {
+            _data = new __DATA__();
+
+            Save();
+        }
+        private void Load()
+        {
+            try
+            {
+                _data = _persistentDataService.Load<__DATA__>(SaveName);
+            }
+            catch (FileNotFoundException)
+            {
+                Reset();
+            }
+            catch (Exception exception)
+            {
+                Debug.LogError($"[__DATA__Repository] Could not load '{SaveName}': {exception.Message}");
+
+                _data = new __DATA__();
+            }
+
+            Migrate();
+        }
+        private void Migrate()
+        {
+            if (_data.Version == __DATA__.CurrentVersion)
+                return;
+
+            // TODO: upgrade older versions field by field, e.g. if (_data.Version < 2) { ... }
+
+            _data.Version = __DATA__.CurrentVersion;
+
+            Save();
+        }
+        #endregion
+    }
+}
