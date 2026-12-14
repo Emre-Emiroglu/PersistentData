@@ -1,8 +1,8 @@
 {
   "name": "com.emreemiroglu.persistentdata",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "displayName": "PersistentData",
-  "description": "PersistentData is a modular Unity package for saving and loading persistent data using plain or encrypted JSON. It features a simple API and built-in editor tools for easy data management.",
+  "description": "PersistentData is a modular Unity package for saving and loading persistent data using plain or encrypted JSON. It features a simple API and built-in editor tools for easy data management. Ships with an AI agent skill.",
   "author": {
     "name": "Emre Emiroglu",
     "email": "emirogluemre08@gmail.com",
@@ -12,7 +12,10 @@
     "persistent-data",
     "save",
     "load",
-    "unity"
+    "unity",
+    "ai",
+    "claude",
+    "skill"
   ],
   "repository": {
     "type": "git",

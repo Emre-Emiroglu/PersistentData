@@ -1,0 +1,39 @@
+using System;
+using System.Security.Cryptography;
+using UnityEditor;
+using UnityEngine;
+
+namespace __NAMESPACE__.Editor
+{
+    /// <summary>
+    /// Editor-only helper that generates a Base64 AES-256 key and IV for PersistentData's EncryptedJson serializer.
+    /// Must live in an Editor folder or an Editor-only asmdef.
+    /// </summary>
+    public static class EncryptionKeyGenerator
+    {
+        #region Constants
+        private const string MenuItem = "Tools/__MENU__/Generate PersistentData Key And IV";
+        #endregion
+
+        #region Core
+        [MenuItem(MenuItem)]
+        private static void Generate()
+        {
+            using Aes aes = Aes.Create();
+
+            aes.KeySize = 256;
+            aes.GenerateKey();
+            aes.GenerateIV();
+
+            string key = Convert.ToBase64String(aes.Key);
+            string iv = Convert.ToBase64String(aes.IV);
+
+            EditorGUIUtility.systemCopyBuffer = $"Key: {key}\nIv: {iv}";
+
+            Debug.Log($"[PersistentData] Key: {key}  Iv: {iv}  (copied to clipboard). " +
+                      "Paste them into Tools > PersistentData > PersistentDataEditor. " +
+                      "Changing them makes existing encrypted saves unreadable.");
+        }
+        #endregion
+    }
+}

@@ -1,0 +1,50 @@
+using System.Collections.Generic;
+using System.IO;
+using PersistentData.Runtime;
+
+namespace __NAMESPACE__.Tests
+{
+    /// <summary>
+    /// Test double for IPersistentDataService: keeps serialized data in memory and mirrors the
+    /// exceptions of the real PersistentDataService (FileNotFoundException, IOException).
+    /// </summary>
+    public sealed class InMemoryPersistentDataService : IPersistentDataService
+    {
+        #region ReadonlyFields
+        private readonly ISerializer _serializer;
+        private readonly Dictionary<string, string> _files = new();
+        #endregion
+
+        #region Getters
+        public IReadOnlyDictionary<string, string> Files => _files;
+        #endregion
+
+        #region Constructor
+        public InMemoryPersistentDataService() : this(new JsonSerializer()) { }
+        public InMemoryPersistentDataService(ISerializer serializer) => _serializer = serializer;
+        #endregion
+
+        #region Executes
+        public void Save<T>(string name, T data, bool overwrite = true)
+        {
+            if (!overwrite && _files.ContainsKey(name))
+                throw new IOException($"File '{name}' already exists and overwrite is false.");
+
+            _files[name] = _serializer.Serialize(data);
+        }
+        public T Load<T>(string name)
+        {
+            if (!_files.TryGetValue(name, out string content))
+                throw new FileNotFoundException($"File '{name}' not found.");
+
+            return _serializer.Deserialize<T>(content);
+        }
+        public void Delete(string name)
+        {
+            if (!_files.Remove(name))
+                throw new FileNotFoundException($"File '{name}' not found.");
+        }
+        public void DeleteAll() => _files.Clear();
+        #endregion
+    }
+}
